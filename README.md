@@ -1,0 +1,377 @@
+# 🤖 Claude API 实战项目
+
+> 基于第2课内容构建的完整Node.js实战项目 - 智能对话学习助手
+>
+> 现已支持 **智谱AI GLM-4.7 模型** 和 **Web 界面**！
+
+## 📋 项目简介
+
+这是一个完整的Claude API实战应用，综合运用了课程中学到的所有知识点，并扩展支持：
+
+- ✅ Anthropic API配置和认证
+- ✅ **智谱AI GLM-4.7 模型支持（兼容API）**
+- ✅ 对话上下文和历史管理
+- ✅ Token计算和成本控制
+- ✅ 智能缓存优化
+- ✅ 错误处理和日志记录
+- ✅ 命令行交互界面（CLI）
+- ✅ **Web 界面（Express + 流式响应）**
+
+## 🎯 主要功能
+
+### 核心功能
+
+| 功能 | 描述 |
+|------|------|
+| 💬 **多模式对话** | 支持编程助手、学习助手、写作助手、翻译助手四种模式 |
+| 📊 **Token追踪** | 实时追踪Token使用情况，自动计算API调用成本 |
+| 💰 **预算控制** | 设置预算上限，防止意外超支 |
+| 💾 **智能缓存** | 缓存常见问答，减少API调用，节省成本 |
+| 📝 **对话保存** | 支持保存对话历史，可导出为JSON或TXT格式 |
+| 📈 **详细报告** | 生成详细的使用报告和成本分析 |
+
+### 命令列表
+
+| 命令 | 功能 |
+|------|------|
+| `/help` | 显示帮助信息 |
+| `/status` | 查看当前状态 |
+| `/mode [名称]` | 列出/切换助手模式 |
+| `/clear` | 清空对话历史 |
+| `/save` | 保存当前对话 |
+| `/report` | 显示详细报告 |
+| `/cache` | 显示缓存统计 |
+| `/reset` | 重置会话 |
+| `/quit` | 退出程序 |
+
+## 🚀 快速开始
+
+### 1. 环境要求
+
+- Node.js >= 18.0.0
+- npm >= 9.0.0
+- Anthropic API Key
+
+### 2. 安装步骤
+
+```bash
+# 克隆或下载项目
+cd claude-api-practical-project
+
+# 安装依赖
+npm install
+
+# 配置环境变量
+cp .env.example .env
+```
+
+### 3. 配置API Key
+
+编辑 `.env` 文件，填入你的API Key：
+
+```env
+ANTHROPIC_API_KEY=sk-ant-api03-你的API-Key
+
+# 可选配置
+DEFAULT_MODEL=claude-3-5-sonnet-20241022
+DEFAULT_MAX_TOKENS=1024
+BUDGET_LIMIT=0.50
+ENABLE_CACHE=true
+```
+
+### 4. 运行应用
+
+```bash
+# CLI模式启动
+npm start
+
+# 或使用开发模式（Node.js 18.17+）
+npm run dev
+
+# Web模式启动（新增）
+npm run web
+```
+
+访问 http://localhost:3000 使用Web界面。
+
+### 4.1 配置智谱AI（可选）
+
+编辑 `.env` 文件，使用智谱AI的兼容API：
+
+```env
+# 智谱AI配置
+ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/anthropic
+ANTHROPIC_AUTH_TOKEN=你的智谱AI-Token
+DEFAULT_MODEL=GLM-4.7
+```
+
+## 📁 项目结构
+
+```
+claude-api-practical-project/
+├── config.js                    # 全局配置
+├── package.json                 # 项目依赖
+├── .env.example                 # 环境变量模板
+├── .gitignore                   # Git忽略文件
+├── README.md                    # 项目文档
+│
+├── src/
+│   ├── index.js                 # 主入口文件（CLI应用）
+│   │
+│   ├── core/                    # 核心模块
+│   │   ├── conversation-manager.js    # 对话管理器（支持流式）
+│   │   ├── token-tracker.js           # Token追踪器
+│   │   └── cache-manager.js           # 缓存管理器
+│   │
+│   ├── services/                # 服务层
+│   │   └── clever-assistant.js        # 智能助手服务
+│   │
+│   ├── server/                  # Web服务器（新增）
+│   │   ├── server.js                # Express服务器
+│   │   └── routes/
+│   │       └── chat.js              # API路由
+│   │
+│   └── utils/                   # 工具类
+│       └── logger.js                   # 日志工具
+│
+├── public/                      # Web前端资源（新增）
+│   ├── index.html                   # Web界面
+│   ├── style.css                    # 样式文件
+│   └── app.js                       # 前端逻辑
+│
+├── data/                        # 数据存储目录
+│   ├── *.json                   # 保存的对话
+│   └── cache.json               # 缓存文件
+│
+└── logs/                        # 日志目录
+    └── app-*.log                # 应用日志
+```
+
+## 💡 使用示例
+
+### 基本对话
+
+```
+👤 你 [学习助手]> 请解释什么是闭包？
+
+🤖 Claude: 闭包（Closure）是JavaScript中的一个重要概念...
+
+└─ Tokens: 856 | 成本: $0.000015
+```
+
+### 切换模式
+
+```
+👤 你 [学习助手]> /mode
+
+可用模式:
+  → learning    - 学习助手
+    coding      - 编程助手
+    writing     - 写作助手
+    translator  - 翻译助手
+
+使用 /mode <名称> 切换模式
+
+👤 你 [学习助手]> /mode coding
+✓ 已切换到编程助手模式
+```
+
+### 查看状态
+
+```
+👤 你 [编程助手]> /status
+
+============================================================
+🤖 助手状态
+============================================================
+   当前模式: 编程助手 (coding)
+   对话轮数: 5
+   请求次数: 5
+   总Tokens: 4,280
+   当前成本: $0.000075
+   缓存命中率: 20.00%
+============================================================
+```
+
+### 详细报告
+
+```
+👤 你 [编程助手]> /report
+
+📊 详细报告
+
+对话统计:
+  会话ID: session-1738849200000-abc123
+  对话轮数: 5
+  消息数: 10
+
+Token统计:
+  请求次数: 5
+  总Tokens: 4,280
+  总成本: $0.000075
+  剩余预算: $0.499925
+
+缓存统计:
+  容量: 8 / 100
+  命中率: 20.00%
+```
+
+## 🔧 配置说明
+
+### 模型选择
+
+| 模型 | 特点 | 输入成本 | 输出成本 |
+|------|------|----------|----------|
+| Claude 3.5 Sonnet | 最新版本，性能平衡 | $3/百万 | $15/百万 |
+| Claude 3 Opus | 能力最强，成本高 | $15/百万 | $75/百万 |
+| Claude 3 Haiku | 速度快，成本低 | $0.25/百万 | $1.25/百万 |
+| **GLM-4.7** | **智谱AI，性价比高** | **$0.5/百万** | **$0.5/百万** |
+
+### 助手模式
+
+| 模式 | 系统提示 | Temperature | Max Tokens |
+|------|----------|-------------|------------|
+| learning | 友好的学习助手 | 0.7 | 1000 |
+| coding | 专业编程助手 | 0.3 | 1500 |
+| writing | 写作改进助手 | 0.8 | 1200 |
+| translator | 中英翻译助手 | 0.2 | 800 |
+
+## 📚 核心概念
+
+### Web 界面（新增）
+
+启动 Web 服务器后，可以通过浏览器访问：
+
+- **ChatGPT 风格界面**：简洁现代的聊天界面
+- **实时流式响应**：使用 SSE 实现打字效果
+- **模式切换**：在界面上直接切换助手模式
+- **状态监控**：实时查看 Token 使用和成本
+- **响应式设计**：支持移动端访问
+
+API 端点：
+
+```
+POST /api/chat          - 发送消息（非流式）
+POST /api/chat/stream   - 发送消息（流式 SSE）
+GET  /api/status        - 获取状态
+GET  /api/modes         - 获取可用模式
+POST /api/mode/:mode    - 切换模式
+POST /api/clear         - 清空历史
+GET  /api/report        - 获取报告
+POST /api/reset         - 重置会话
+GET  /health            - 健康检查
+```
+
+### 对话管理
+
+ConversationManager 负责管理对话历史，维护多轮对话的上下文：
+
+```javascript
+// 自动维护对话历史
+await assistant.sendMessage("我叫小明");
+await assistant.sendMessage("我叫什么名字？"); // 能正确回答
+```
+
+### Token追踪
+
+TokenTracker 实时追踪API使用情况：
+
+```javascript
+// 自动记录每次API调用
+tokenTracker.recordCall(inputTokens, outputTokens, model);
+
+// 获取成本报告
+const report = tokenTracker.getReport();
+console.log(`当前成本: $${report.summary.totalCost}`);
+```
+
+### 智能缓存
+
+CacheManager 使用LRU策略缓存API响应：
+
+```javascript
+// 自动缓存相同问题的回复
+const response1 = await assistant.sendMessage("什么是闭包？");
+const response2 = await assistant.sendMessage("什么是闭包？"); // 来自缓存
+```
+
+## 🛠️ 开发说明
+
+### 添加新的助手模式
+
+编辑 `src/services/clever-assistant.js`：
+
+```javascript
+const ASSISTANT_PRESETS = {
+    // ... 现有模式
+    custom: {
+        name: '自定义助手',
+        systemPrompt: '你的自定义系统提示',
+        temperature: 0.5,
+        maxTokens: 1000
+    }
+};
+```
+
+### 自定义日志级别
+
+编辑 `.env` 文件：
+
+```env
+LOG_LEVEL=debug  # debug | info | warn | error
+```
+
+## 📖 课程对应
+
+本项目实现了第2课的所有知识点，并进行了扩展：
+
+| 课程内容 | 项目实现 | 扩展功能 |
+|----------|----------|----------|
+| 环境搭建与API配置 | `config.js`, `.env` | 智谱AI兼容配置 |
+| 第一个API调用 | `ConversationManager.chat()` | 流式响应支持 |
+| 理解API参数 | `ConversationManager` 构造函数 | 自定义 baseURL |
+| 对话管理与上下文 | `ConversationManager` | Web会话管理 |
+| Token和成本计算 | `TokenTracker` | GLM-4.7价格配置 |
+| 优化策略 | `CacheManager` | - |
+| - | - | Express Web服务器 |
+| - | - | SSE 流式响应 |
+| - | - | ChatGPT风格前端界面 |
+
+本项目实现了第2课的所有知识点：
+
+| 课程内容 | 项目实现 |
+|----------|----------|
+| 环境搭建与API配置 | `config.js`, `.env` |
+| 第一个API调用 | `ConversationManager.chat()` |
+| 理解API参数 | `ConversationManager` 构造函数 |
+| 对话管理与上下文 | `ConversationManager` |
+| Token和成本计算 | `TokenTracker` |
+| 优化策略 | `CacheManager` |
+
+## 🔍 故障排除
+
+### 常见问题
+
+**Q: 提示"未找到API Key"**
+
+A: 确保已创建 `.env` 文件并正确配置 `ANTHROPIC_API_KEY`
+
+**Q: 超出预算限制**
+
+A: 使用 `/reset` 命令重置会话，或在 `.env` 中增加 `BUDGET_LIMIT`
+
+**Q: 依赖安装失败**
+
+A: 尝试删除 `node_modules` 和 `package-lock.json`，重新运行 `npm install`
+
+## 📄 许可证
+
+MIT License
+
+## 🙏 致谢
+
+本项目基于 Anthropic Claude API 课程内容构建。
+
+---
+
+**祝你学习愉快！🚀**

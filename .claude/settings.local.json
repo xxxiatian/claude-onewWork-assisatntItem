@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd D:\\\\tools\\\\完整技能包+安装\\\\ObWork\\\\ob模版\\\\20_项目\\\\claude-onewWork-assisatntItem:*)"
+    ]
+  }
+}
